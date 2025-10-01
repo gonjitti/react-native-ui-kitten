@@ -226,6 +226,7 @@ export class ViewPager extends React.Component<ViewPagerProps> implements PanRes
       toValue: -params.offset,
       easing: Easing.linear,
       duration: animationDuration,
+      useNativeDriver: true,
     });
   };
 
@@ -247,11 +248,9 @@ export class ViewPager extends React.Component<ViewPagerProps> implements PanRes
     return React.Children.count(this.props.children);
   };
 
-  private getContainerStyle = (): ViewStyle => {
+  private getContainerStyle = () => {
     return {
       width: `${100 * this.getChildCount()}%`,
-
-      // @ts-ignore: RN has no types for `Animated` styles
       transform: [{ translateX: this.contentOffset }],
     };
   };

@@ -89,6 +89,7 @@ export class TabIndicator extends React.Component<TabIndicatorProps> {
       toValue: params.offset,
       duration: animationDuration,
       easing: Easing.linear,
+      useNativeDriver: true,
     });
   };
 
@@ -101,20 +102,18 @@ export class TabIndicator extends React.Component<TabIndicatorProps> {
     });
   };
 
-  private getComponentStyle = (): ViewStyle => {
+  private getComponentStyle = () => {
     const widthPercent: number = 100 / this.props.positions;
 
     return {
       width: `${widthPercent}%`,
-
-      // @ts-ignore: RN has no types for `Animated` styles
       transform: [{ translateX: this.contentOffset }],
     };
   };
 
   public render(): React.ReactElement<ViewProps> {
     const { style, ...restProps } = this.props;
-    const componentStyle: ViewStyle = this.getComponentStyle();
+    const componentStyle = this.getComponentStyle();
 
     return (
       <Animated.View

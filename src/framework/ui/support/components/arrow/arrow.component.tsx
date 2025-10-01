@@ -14,17 +14,14 @@ export type ArrowElement = React.ReactElement<ArrowProps>;
 export class Arrow extends React.Component<ArrowProps> {
 
   private getComponentStyle = (source: StyleProp<ViewStyle>): StyleType => {
-    const flatStyle: ViewStyle = StyleSheet.flatten(source);
+    const { width, height, backgroundColor } = StyleSheet.flatten(source);
 
     return {
       container: {
-        // @ts-ignore: `width` is restricted to be a number
-        borderLeftWidth: flatStyle.width,
-        // @ts-ignore: `width` is restricted to be a number
-        borderRightWidth: flatStyle.width,
-        // @ts-ignore: `height` is restricted to be a number
-        borderBottomWidth: flatStyle.height,
-        borderBottomColor: flatStyle.backgroundColor,
+        borderLeftWidth: width as number,
+        borderRightWidth: width as number,
+        borderBottomWidth: height as number,
+        borderBottomColor: backgroundColor,
         borderLeftColor: 'transparent',
         borderRightColor: 'transparent',
         backgroundColor: 'transparent',

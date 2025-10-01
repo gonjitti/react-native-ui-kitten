@@ -170,9 +170,7 @@ export class OverflowMenuComponent extends React.Component<OverflowMenuProps> {
 
       const borderStyle: ViewStyle = {
         borderBottomColor: style.divider.backgroundColor,
-
-        // @ts-ignore: divider `height` is restricted to be a number
-        borderBottomWidth: isLastItem ? 0 : style.divider.height,
+        borderBottomWidth: isLastItem ? 0 : style.divider.height as number,
       };
 
       return React.cloneElement(itemElement, {

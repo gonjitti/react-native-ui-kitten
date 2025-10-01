@@ -49,8 +49,7 @@ export class PopoverView extends React.Component<PopoverViewProps> {
     // Translate container by half of `indicatorWidth`. Exactly half (because it has a square shape)
     // Reverse if needed
 
-    // @ts-ignore: indicatorWidth type is always number
-    let containerTranslate: number = isVertical ? 0 : derivedIndicatorStyle.width / 2;
+    let containerTranslate: number = isVertical ? 0 : (derivedIndicatorStyle.width as number) / 2;
     containerTranslate = isReverse ? containerTranslate : -containerTranslate;
 
     // Translate indicator by passed `indicatorOffset`

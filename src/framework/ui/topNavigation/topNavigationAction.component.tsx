@@ -96,8 +96,7 @@ class TopNavigationActionComponent extends React.Component<TopNavigationActionPr
   private createHitSlopInsets = (iconStyle: StyleProp<ImageStyle>): Insets => {
     const flatStyle: ImageStyle = StyleSheet.flatten(iconStyle);
 
-    // @ts-ignore: `width` is restricted to be a number
-    const value: number = 40 - flatStyle.width;
+    const value: number = 40 - (flatStyle.width as number);
 
     return {
       left: value,

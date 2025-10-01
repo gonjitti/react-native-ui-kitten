@@ -13,16 +13,9 @@ const moduleResolverConfig = {
   },
 };
 
-module.exports = function(api) {
-  api.cache(true);
-
-  const presets = [
-    'module:metro-react-native-babel-preset',
-  ];
-
-  const plugins = [
+module.exports = {
+  presets: ['module:@react-native/babel-preset'],
+  plugins: [
     ['module-resolver', moduleResolverConfig],
-  ];
-
-  return { presets, plugins };
+  ],
 };

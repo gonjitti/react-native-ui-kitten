@@ -24,7 +24,7 @@ import {
 import { Size } from '../popover/type';
 import { ModalPresentingBased } from '../support/typings';
 
-const { width: screenWidth, height: screenHeight } = Dimensions.get('screen');
+const { width: screenWidth, height: screenHeight } = Dimensions.get('window');
 const TAG_CHILD: string = 'Modal';
 const initialContentSize: Size = { width: 0, height: 0 };
 export const baseModalTestId: string = '@modal/base';

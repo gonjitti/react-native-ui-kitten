@@ -189,8 +189,7 @@ class CheckBoxComponent extends React.Component<CheckBoxProps> {
   private createHitSlopInsets = (style: StyleProp<ViewStyle>): Insets => {
     const { width } = StyleSheet.flatten(style);
 
-    // @ts-ignore: `width` is restricted to be a number
-    const value: number = 40 - width;
+    const value: number = 40 - (width as number);
 
     return {
       left: value,

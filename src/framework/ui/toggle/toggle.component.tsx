@@ -232,7 +232,7 @@ export class ToggleComponent extends React.Component<ToggleProps> implements Pan
       ellipse: {
         width: containerParameters.width - (containerParameters.borderWidth * 2),
         height: containerParameters.height - (containerParameters.borderWidth * 2),
-        borderRadius: (source.height - (source.borderWidth * 2)) / 2,
+        borderRadius: (source.height as number - (source.borderWidth as number * 2)) / 2,
         backgroundColor: interpolatedBackgroundColor,
         transform: [{ scale: checked ? thumbScale : this.ellipseScaleAnimation }],
       },
@@ -260,6 +260,7 @@ export class ToggleComponent extends React.Component<ToggleProps> implements Pan
       toValue: value,
       duration: 150,
       easing: Easing.linear,
+      useNativeDriver: false,
     }).start(() => {
       this.thumbTranslateAnimationActive = false;
       callback();
@@ -271,6 +272,7 @@ export class ToggleComponent extends React.Component<ToggleProps> implements Pan
       toValue: value,
       duration: 150,
       easing: Easing.linear,
+      useNativeDriver: false,
     }).start(callback);
   };
 
@@ -279,6 +281,7 @@ export class ToggleComponent extends React.Component<ToggleProps> implements Pan
       toValue: value,
       duration: 200,
       easing: Easing.linear,
+      useNativeDriver: false,
     }).start(callback);
   };
 

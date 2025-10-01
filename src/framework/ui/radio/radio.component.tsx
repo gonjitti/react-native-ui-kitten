@@ -181,8 +181,7 @@ export class RadioComponent extends React.Component<RadioProps> {
   private createHitSlopInsets = (style: StyleProp<ViewStyle>): Insets => {
     const flatStyle: ViewStyle = StyleSheet.flatten(style);
 
-    // @ts-ignore `width` is restricted to be a number
-    const value: number = 40 - flatStyle.width;
+    const value: number = 40 - (flatStyle.width as number);
 
     return {
       left: value,

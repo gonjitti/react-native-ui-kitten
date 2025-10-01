@@ -30,22 +30,22 @@ export class CheckMark extends React.Component<CheckMarkProps> {
       },
       // the dependence of the variables was determined experimentally. Changes may be needed later.
       shape: {
-        borderWidth: width * 0.125,
-        borderTopLeftRadius: height * 0.5,
-        borderTopRightRadius: height * 0.5,
-        borderBottomLeftRadius: height * 0.5,
-        borderBottomRightRadius: height * 0.5,
+        borderWidth: (width as number) * 0.125,
+        borderTopLeftRadius: (height as number) * 0.5,
+        borderTopRightRadius: (height as number) * 0.5,
+        borderBottomLeftRadius: (height as number) * 0.5,
+        borderBottomRightRadius: (height as number) * 0.5,
         borderColor: backgroundColor,
         backgroundColor: backgroundColor,
       },
       left: {
-        left: width * 0.125,
-        top: width * 0.25,
-        height: height * 0.65,
+        left: (width as number) * 0.125,
+        top: (width as number) * 0.25,
+        height: (height as number) * 0.65,
       },
       right: {
-        right: width * 0.175,
-        height: height * 0.875,
+        right: (width as number) * 0.175,
+        height: (height as number) * 0.875,
       },
     };
   };
